@@ -3,8 +3,7 @@ dist/
 build/
 .env
 *.log
-data/database.sqlite
-data/*.csv
+data/
 *.sqlite
 tsconfig.tsbuildinfo
 .vite/
