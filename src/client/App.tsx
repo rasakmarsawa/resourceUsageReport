@@ -8,6 +8,9 @@ interface RecapRow {
 
 const API_BASE = '/api';
 
+const headerStyle: React.CSSProperties = { marginLeft: 0 };
+const contentStyle: React.CSSProperties = { marginLeft: 0 };
+
 export default function App() {
   const [data, setData] = useState<RecapRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -32,6 +35,24 @@ export default function App() {
     fetchData();
   }, [fetchData]);
 
+  const exportCsv = useCallback(() => {
+    if (!data.length) return;
+    const rows = ['minggu_mulai, mesin, pemakaian_ton'];
+    for (const row of data) {
+      rows.push(`${row.minggu_mulai}, ${row.mesin}, ${row.pemakaian_ton}`);
+    }
+    const csv = rows.join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', 'rekap_pemakaian_bahan.csv');
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }, [data]);
+
   useEffect(() => {
     if (!data.length) return;
     const $ = (window as any).jQuery;
@@ -53,13 +74,23 @@ export default function App() {
 
   return (
     <div className="wrapper">
-      <nav className="main-header navbar navbar-expand navbar-white navbar-light">
+      <nav className="main-header navbar navbar-expand navbar-white navbar-light" style={headerStyle}>
         <div className="container-fluid">
           <div className="navbar-brand">Rekap Pemakaian Bahan</div>
+          <div className="navbar-nav ml-auto">
+            <button
+              className="btn btn-success btn-sm"
+              onClick={exportCsv}
+              disabled={!data.length || loading}
+              style={{ marginRight: '1rem' }}
+            >
+              Export CSV
+            </button>
+          </div>
         </div>
       </nav>
 
-      <div className="content-wrapper">
+      <div className="content-wrapper" style={contentStyle}>
         <div className="content-header">
           <div className="container-fluid">
             <div className="row mb-2">
