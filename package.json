@@ -1,0 +1,37 @@
+{
+  "name": "resourceUsageReport",
+  "version": "1.0.0",
+  "description": "Sistem Rekapitulasi Pemakaian Bahan Mingguan per Mesin",
+  "main": "dist/server/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc && node dist/server/index.js",
+    "server": "tsc && node dist/server/index.js",
+    "laporan": "tsc && node dist/cli/laporan.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "typescript",
+    "sqlite",
+    "danfojs",
+    "express",
+    "react",
+    "adminlte",
+    "datatables"
+  ],
+  "author": "PT Prima Copper Industri",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "cors": "^2.8.5",
+    "danfojs-node": "^1.1.2",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/cors": "^2.8.10",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
